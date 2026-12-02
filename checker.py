@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
 # KEYNOTE: checker.py
-# This is the heart of the project. It reads one biopsy requisition the way
+# This is the heart of the project. It reads one requisition the way
 # an accessioner would and decides what kind of specimen arrived: an
 # infection in the bone, a muscle biopsy, or a heart biopsy. Each clinical
 # box on the form votes for the types its words point to, and the type named
