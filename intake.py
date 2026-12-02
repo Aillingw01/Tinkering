@@ -7,7 +7,7 @@
 # files read this one list, so they all agree on what each field is called
 # and in what order it appears.
 # ---------------------------------------------------------------------------
-"""Column names shared by the CSV importer and the example PDF form."""
+"""Column names shared by the CSV importer, the database, and the checker."""
 
 # Each entry pairs the CSV column on the left with the label printed on the form.
 FORM_LABELS = {

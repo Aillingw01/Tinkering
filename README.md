@@ -90,21 +90,6 @@ None of the main 50 forms needs the safety net; four of the unseen forms do. The
 
 Words are matched whole (“heart” does not match “hearth”, and “cardiomyopathy” does not count as the muscle word “myopathy”). Capitals don't matter and punctuation counts as a space, so “LEFT-DELTOID” reads as “left deltoid.” These are classroom rules for a limited vocabulary. Abbreviations such as RV, EMB, or I&D are not recognized. Every foot, toe, or bone removal in the word lists is treated as an infection in the bone. Version 3.1 of the rules decides the specimen type and priority only.
 
-## Read a PDF into CSV
-
-The optional converter accepts one selectable-text PDF per requisition. Use Python **3.10+** for the PDF dependency. From the project directory run the following commands with the same interpreter.
-
-```bash
-python -m pip install -r requirements-pdf.txt
-mkdir -p output
-python pdf_to_csv.py output/from_pdf.csv examples/requisition.pdf
-bash run_project.sh output/from_pdf.csv output/pdf_review
-```
-
-Open the extracted CSV to inspect the transcription. The output CSV comes first; you can list several PDF paths after it to produce a combined CSV. The converter never overwrites an existing file, so choose a new CSV filename for each conversion.
-
-The supported form has one page, one column, and the printed labels listed in [intake.py](intake.py). Each label starts a line and ends in a colon. Text on the following lines belongs to the preceding label. Missing or repeated printed labels stop conversion. Image-only scans require transcription. When the actual intake form is available, check its text order and labels against the fictional example before using this importer.
-
 ## Evaluate the results
 
 [The answer key](data/answer_key.csv) lists the expected specimen type for every requisition. It is used only for evaluation. The checker never loads it.
@@ -143,7 +128,7 @@ Adding abbreviations to the word lists would fix these four, but the fix should 
 - a run that fails partway through;
 - the grader.
 
-It prints one line per passed check and writes its scratch files to `output/test_files/`. The PDF round-trip check runs when the optional dependency is installed.
+It prints one line per passed check and writes its scratch files to `output/test_files/`.
 
 ## Problems found while building the checker
 

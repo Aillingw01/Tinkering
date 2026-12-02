@@ -16,7 +16,6 @@ import sqlite3
 from checker import determine_type
 from evaluate import evaluate
 from intake import FORM_LABELS
-from pdf_to_csv import convert, parse_form
 from rules import RULES
 from workflow import (REPORT_FIELDS, check_forms, export_report, mixed_forms, read_csv,
                       setup_database, type_summary)
@@ -238,36 +237,6 @@ def test_grader_rejects_repeated_or_broken_rows():
             assert message in str(error), row
 
 
-# ----- PDF intake ------------------------------------------------------------
-
-def test_pdf_reader_needs_every_printed_label():
-    lines = []
-    for label in FORM_LABELS.values():
-        lines.append(label + ":")
-    text = "\n".join(lines).replace("Requisition ID:", "Requisition ID: A1")
-    assert parse_form(text)["requisition_id"] == "A1"
-    for broken, message in ((text.replace("Date of birth:", ""), "missing printed labels"),
-                            (text + "\nPatient ID: P100", "repeated label")):
-        try:
-            parse_form(broken)
-            assert False, "expected an error"
-        except ValueError as error:
-            assert message in str(error)
-
-
-def test_pdf_matches_csv_in_every_field():
-    try:
-        import pypdf  # noqa: F401
-    except ImportError:
-        print("skipped: the PDF test needs the optional pypdf package")
-        return
-    target = TEST_FOLDER + "/converted.csv"
-    if os.path.exists(target):
-        os.remove(target)
-    convert(["examples/requisition.pdf"], target)
-    assert read_csv(target, list(FORM_LABELS)) == [FORMS["RQ003"]]
-
-
 if __name__ == "__main__":
     tests = [
         test_lab_examples_get_the_right_comment,
@@ -285,8 +254,6 @@ if __name__ == "__main__":
         test_repeated_form_rolls_back_everything,
         test_grading_reports_a_wrong_type,
         test_grader_rejects_repeated_or_broken_rows,
-        test_pdf_reader_needs_every_printed_label,
-        test_pdf_matches_csv_in_every_field,
     ]
     for test in tests:
         test()

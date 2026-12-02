@@ -1,2 +1,0 @@
-requisition_id,patient_id,patient_name,dob,circulating_nurses,procedure,procedure_datetime,clinical_history,preop_diagnosis,description,tissue_source,surgeon,specimen_count,specimen_details,specimen_labels,comments
-RQ003,P003,Cora Holt,1963-02-13,R. Oakes,Needle biopsy,2025-10-02 0930,Chronic inflammation of the quadriceps,Autoimmune myositis,Core taken from left thigh mass.,"Tissue, left thigh mass",A. Grove,1,"Fresh, on saline-moistened gauze.",1. Left thigh mass,Muscle biopsy
